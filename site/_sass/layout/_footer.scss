@@ -1,0 +1,21 @@
+// Site footer.
+
+footer {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem,5vw,3rem) 3rem;
+  color: var(--soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  margin-right: 1rem;
+}
+
+footer a:last-child {
+  margin-right: 0;
+}

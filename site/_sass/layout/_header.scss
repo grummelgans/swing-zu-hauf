@@ -1,0 +1,76 @@
+// Site header: logo, beat animation, main navigation.
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem,5vw,3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-weight: 700;
+  font-style: italic;
+  text-decoration: none;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.3rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--soft);
+  padding: .2rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--red);
+}
+
+.beat {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.beat i {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--brass);
+  animation: t 1.2s infinite;
+}
+
+.beat i+i {
+  background: var(--red);
+  animation-name: s;
+}
+
+@keyframes t {
+  0%, 100% { transform: scale(1.5); }
+  33% { transform: scale(.8); }
+}
+
+@keyframes s {
+  0%, 60% { transform: scale(.8); }
+  73% { transform: scale(1.5); }
+  100% { transform: scale(.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat i {
+    animation: none;
+  }
+}

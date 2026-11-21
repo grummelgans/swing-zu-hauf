@@ -2,7 +2,7 @@
 Eindrücke (Fotos) eines vergangenen Abends. Nur aufrufen, wenn ev_photos nicht leer ist.
 Liest: e, t, date_label, ev_photos.
 {%- endcomment -%}
-<h3 style="margin-top:2.5rem">{{ t.labels.eindruecke }}</h3>
+<h3>{{ t.labels.eindruecke }}</h3>
 <div class="gallery">
   {% for path in ev_photos %}<figure><a href="{{ path | relative_url }}" target="_blank" rel="noopener"><img src="{{ path | relative_url }}" alt="{{ e.title }}, {{ date_label }}: Foto {{ forloop.index }}" loading="lazy"></a></figure>{% endfor %}
 </div>

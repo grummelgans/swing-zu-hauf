@@ -1,0 +1,49 @@
+// Event page: tickets and infos block.
+
+.infos {
+  margin: 2.5rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.infos h3 {
+  font-size: 1.5rem;
+  margin-bottom: .8rem;
+}
+
+.infos p {
+  margin: .4rem 0;
+}
+
+.infos .btn {
+  margin: .8rem 0 1rem;
+}
+
+.infos-liste {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .3rem 1.4rem;
+  margin: 1rem 0;
+  color: var(--soft);
+}
+
+.infos-liste dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.infos-liste dd {
+  margin: 0;
+}
+
+@media (max-width: $bp-narrow) {
+  .infos-liste {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: $bp-narrow) {
+  .infos-liste dd {
+    margin-bottom: .5rem;
+  }
+}

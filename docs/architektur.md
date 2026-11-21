@@ -48,8 +48,11 @@ site/
 │   ├─ shell/                    head, header, footer: the frame of every page
 │   ├─ event/                    event domain: see "Includes: resolvers and partials" below
 │   └─ ui/                       generic building blocks: sentence (later: button, card, badge)
+├─ _sass/                        styles, one layer per folder (see "Styles" below)
+│   ├─ tokens/  base/  layout/  components/  features/
 ├─ assets/                       static files, copied as is
-│   ├─ css/  js/  fonts/
+│   ├─ css/main.scss             entry point: only @import lines
+│   ├─ js/  fonts/
 │   └─ img/
 │       ├─ site/                 design images (brothers photo, logo, favicons)
 │       ├─ personen/<slug>.jpg
@@ -100,6 +103,24 @@ In the GitHub repository settings, Pages must use **GitHub Actions** as the sour
 
 Locally: `bundle exec jekyll serve` from the repository root (the source folder is configured).
 
+## Styles
+
+`assets/css/main.scss` only imports, in layer order. Sass files live in `site/_sass/`:
+
+| Folder | Contains | May use |
+|---|---|---|
+| `tokens/` | colours (CSS custom properties, light and dark), shape (`$radius-*`), breakpoints (`$bp-*`) | nothing |
+| `base/` | element defaults, no classes | tokens |
+| `layout/` | header, main container, footer | tokens, base |
+| `components/` | button, badge, text helpers, next-event box | tokens, base |
+| `features/` | one file per page or page section (hero, event, cast, archive, …) | everything above |
+
+Rules: only `tokens/` gives a value to a colour or radius; a component never mentions a page; a media query uses `$bp-*`. Inside a layer, files keep the cascade order they had in the old single stylesheet, so a new rule that must win goes into a later layer, not behind `!important`.
+
+Styles are compiled with the `@import` syntax because the `github-pages` gem ships the older Sass converter (no `@use`). `sass: style: compressed` is set in `_config.yml`. Class names in the event markup are still German (`besetzung`, `kommen`, …).
+
+No inline `style=""` attributes: give the element a class and put the rule in the matching `features/` file.
+
 ## Page hooks
 
 A page can add its own assets without touching global files:
@@ -127,8 +148,9 @@ extra_js:  [/spielwiese/beat-trainer/beat-trainer.js]
 | A new top-level page | `site/<name>.md` |
 | Page frame (head, header, footer) | `site/_includes/shell/` |
 | Event-specific markup | `site/_includes/event/` |
-| A reusable button or card | `site/_includes/ui/` (and `_sass/components/`) |
-| A colour or font-size decision | `site/_sass/tokens/` (once Sass exists) |
+| A reusable button or card | `site/_includes/ui/` and `site/_sass/components/` |
+| A colour, corner radius or breakpoint | `site/_sass/tokens/` |
+| Styles for one page or section | `site/_sass/features/` (add the `@import` in `main.scss`) |
 | A gadget | `site/spielwiese/<name>/` |
 | A decision that affects structure | this file |
 
@@ -136,8 +158,6 @@ extra_js:  [/spielwiese/beat-trainer/beat-trainer.js]
 
 The migration is done in steps. Open items:
 
-- [ ] **Sass**: turn `assets/css/main.css` into `main.scss` plus `_sass/{tokens,base,components,features}`. Output stays identical.
-- [ ] **Inline styles** in `index.html`, `ueber-uns.md`, `events/index.html`, `_layouts/person.html` move into CSS classes.
 - [ ] **`bare` layout and `spielwiese/`**: a blank-canvas layout and the first gadget, once there is one to build.
 - [ ] **Head extras**: favicon, Open Graph tags, sitemap.
 - [ ] **Images**: a rule or build step for 1200 px WebP and thumbnails.

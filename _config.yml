@@ -42,5 +42,9 @@ defaults:
   - scope: { path: "", type: "personen" }
     values: { layout: person }
 
+# Sass: Quellen in site/_sass/, Einstieg ist site/assets/css/main.scss
+sass:
+  style: compressed
+
 # CNAME (eigene Domain) soll mit ausgeliefert werden
 include: [CNAME]

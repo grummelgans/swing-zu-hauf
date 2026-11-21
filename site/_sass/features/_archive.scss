@@ -1,0 +1,63 @@
+// Archive: simple list and thumbnail grid.
+
+.archive {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.archive li {
+  padding: .8rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+
+.archive-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill,minmax(14rem,1fr));
+}
+
+.archive-grid a {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: $radius-card;
+  overflow: hidden;
+}
+
+.archive-grid a:hover {
+  border-color: var(--brass);
+}
+
+.archive-grid img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+
+.archive-text {
+  display: block;
+  padding: .8rem 1rem;
+}
+
+.archive-text strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.archive-text span {
+  display: block;
+  color: var(--soft);
+  font-size: .95rem;
+}
+
+.archive-title {
+  margin-top: 3.5rem;
+}

@@ -1,0 +1,19 @@
+// Event page: photo gallery of past evenings.
+
+.gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill,minmax(14rem,1fr));
+  margin: 1rem 0;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: $radius-card;
+}

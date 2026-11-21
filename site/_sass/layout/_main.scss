@@ -1,0 +1,15 @@
+// Page container.
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem,5vw,3rem) 4rem;
+}
+
+.page {
+  padding-top: clamp(2rem,6vw,4rem);
+}
+
+.page>h3 {
+  margin-top: 2.5rem;
+}

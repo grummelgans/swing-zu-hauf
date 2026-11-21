@@ -1,0 +1,87 @@
+// Event page: schedule cards, poster, join button, thanks.
+
+.evening {
+  display: grid;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+.evening article {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.evening h3 {
+  font-size: 1.2rem;
+}
+
+.evening p {
+  margin: .2rem 0 0;
+  color: var(--soft);
+}
+
+@media (max-width: $bp-narrow) {
+  .evening article {
+    grid-template-columns: 1fr;
+    gap: .2rem;
+  }
+}
+
+.event-layout {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0,1fr);
+}
+
+.event-layout.mit-plakat {
+  grid-template-columns: minmax(0,1fr) 15rem;
+  align-items: start;
+}
+
+.plakat {
+  margin: 2rem 0;
+}
+
+.plakat img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: $radius-card;
+  box-shadow: 0 .4rem 1.2rem #{"#0003"};
+}
+
+@media (max-width: $bp-medium) {
+  .event-layout.mit-plakat {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (max-width: $bp-medium) {
+  .plakat {
+    max-width: 18rem;
+    margin-top: 0;
+  }
+}
+
+.plakat a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.kommen {
+  margin: 2rem 0;
+}
+
+.kommen .warn {
+  margin-top: 1.2rem;
+}
+
+.dank {
+  margin: 2rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--brass);
+  color: var(--soft);
+}

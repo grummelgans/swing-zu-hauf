@@ -12,7 +12,7 @@ title: Events
   <p class="lead">Das nächste Datum steht noch nicht fest. Wer Bescheid bekommen möchte, <a href="mailto:{{ site.email }}?subject=Mailingliste">schreibt uns kurz</a>.</p>
 {% endif %}
 
-<h2 style="margin-top:3.5rem">{{ t.archiv_titel }}</h2>
+<h2 class="archive-title">{{ t.archiv_titel }}</h2>
 <ul class="archive-grid">
   {% assign events_desc = events_asc | reverse %}
   {% for e in events_desc %}

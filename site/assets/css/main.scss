@@ -1,0 +1,26 @@
+---
+---
+// Entry point. Only imports, in layer order: tokens > base > layout > components > features.
+// See docs/architektur.md.
+
+@import "tokens/breakpoints";
+@import "tokens/shape";
+@import "tokens/color";
+@import "base/elements";
+@import "layout/header";
+@import "layout/main";
+@import "layout/footer";
+@import "components/button";
+@import "components/badge";
+@import "components/text";
+@import "components/next";
+@import "features/hero";
+@import "features/why";
+@import "features/event";
+@import "features/event-infos";
+@import "features/gallery";
+@import "features/cast";
+@import "features/person";
+@import "features/archive";
+@import "features/contact";
+@import "features/about";

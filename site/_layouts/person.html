@@ -36,7 +36,7 @@ layout: default
 {% endfor %}
 
 {% if treffer.size > 0 %}
-<h3 style="margin-top:2.5rem">{{ t.person_dabei }}</h3>
+<h3>{{ t.person_dabei }}</h3>
 <ul class="archive">
   {% for ev in treffer %}<li><a href="{{ ev.url | relative_url }}">{{ ev.title }}</a>, {{ ev.date | date: '%d.%m.%Y' }}</li>{% endfor %}
 </ul>

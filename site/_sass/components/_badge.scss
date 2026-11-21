@@ -1,0 +1,18 @@
+// Status badge.
+
+.badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: .8rem;
+  padding: .15rem .8rem;
+  border-radius: $radius-pill;
+  font: 700 .9rem/1.4 Georgia,serif;
+  font-style: normal;
+  background: var(--red);
+  color: #fff;
+}
+
+.badge-ausverkauft {
+  background: var(--brass);
+  color: var(--bg);
+}
