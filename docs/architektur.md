@@ -84,7 +84,7 @@ Convention replaces configuration: a template finds the media from the name alon
 - **German** for everything a visitor or editor sees: URLs, content folders (`_events`, `_personen`), file names of pages, front-matter keys, data keys.
 - **English** for code-level structure: layouts, includes, Sass, JS, CSS classes, variable names in new code.
 
-Liquid variables are English and prefixed by the thing they describe (`venue_*`, `org_*`, `person_*`, `ev_*`). Front-matter keys and `texte.yml` keys stay German because they are content. CSS classes in the event markup are still German (`besetzung`, `kommen`, …) and move with the Sass step.
+Liquid variables are English and prefixed by the thing they describe (`venue_*`, `org_*`, `person_*`, `ev_*`). Front-matter keys and `texte.yml` keys stay German because they are content. CSS classes in the event markup are still German (`besetzung`, `kommen`, …); renaming them is a separate step.
 
 ## Includes: resolvers and partials
 
