@@ -3,16 +3,10 @@ layout: default
 title: Events
 ---
 {% assign t = site.data.texte %}
-{% assign heute = site.time | date: '%Y-%m-%d' %}
-{% assign alle = site.events | sort: 'date' %}
-{% assign naechstes = false %}
-{% for e in alle %}
-  {% assign tag = e.date | date: '%Y-%m-%d' %}
-  {% if tag >= heute %}{% unless naechstes %}{% assign naechstes = e %}{% endunless %}{% endif %}
-{% endfor %}
+{% include event/next-event.html %}
 
-{% if naechstes %}
-  {% include event/body.html e=naechstes body=naechstes.content %}
+{% if next_event %}
+  {% include event/body.html e=next_event body=next_event.content %}
 {% else %}
   <h2>Der nächste Abend</h2>
   <p class="lead">Das nächste Datum steht noch nicht fest. Wer Bescheid bekommen möchte, <a href="mailto:{{ site.email }}?subject=Mailingliste">schreibt uns kurz</a>.</p>
@@ -20,10 +14,10 @@ title: Events
 
 <h2 style="margin-top:3.5rem">{{ t.archiv_titel }}</h2>
 <ul class="archive-grid">
-  {% assign rueckwaerts = alle | reverse %}
-  {% for e in rueckwaerts %}
-    {% assign tag = e.date | date: '%Y-%m-%d' %}
-    {% if tag < heute %}
+  {% assign events_desc = events_asc | reverse %}
+  {% for e in events_desc %}
+    {% assign day = e.date | date: '%Y-%m-%d' %}
+    {% if day < today %}
     {% include event/assets.html e=e %}
     {% include event/venue.html e=e %}
     <li>

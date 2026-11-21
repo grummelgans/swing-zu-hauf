@@ -1,0 +1,13 @@
+{%- comment -%}
+Resolver: findet das nächste Event (Datum heute oder später).
+Keine Parameter.
+Setzt: today (Datum von heute als JJJJ-MM-TT), events_asc (alle Events, älteste zuerst),
+       next_event (das nächste Event, oder false, wenn keins ansteht).
+{%- endcomment -%}
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign events_asc = site.events | sort: 'date' -%}
+{%- assign next_event = false -%}
+{%- for ev in events_asc -%}
+  {%- assign ev_day = ev.date | date: '%Y-%m-%d' -%}
+  {%- if ev_day >= today -%}{%- unless next_event -%}{%- assign next_event = ev -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}

@@ -87,7 +87,7 @@ Liquid variables are English and prefixed by the thing they describe (`venue_*`,
 
 Jekyll includes share one variable scope, so the event includes are split by job:
 
-- **Resolvers** compute and export variables, they render nothing. They take the event as `e=e` and list what they set in their header comment: `assets` (`ev_poster`, `ev_photos`, `ev_preview`), `venue` (`venue_*`), `organizer` (`org_*`), `admission` (`status_info`, `join_url`, …), `lineup` (`dance_people`, `music_people`, …), `person` (`person_*`, for one cast entry).
+- **Resolvers** compute and export variables, they render nothing. They take the event as `e=e` and list what they set in their header comment: `assets` (`ev_poster`, `ev_photos`, `ev_preview`), `venue` (`venue_*`), `organizer` (`org_*`), `admission` (`status_info`, `join_url`, …), `lineup` (`dance_people`, `music_people`, …), `person` (`person_*`, for one cast entry), `next-event` (`today`, `events_asc`, `next_event`: the one place that decides which event is next; used by the start page and the events page).
 - **Partials** only render markup and list what they read in their header comment: `header`, `schedule`, `poster`, `join`, `thanks`, `cast`, `infos`, `calendar-link`, `gallery`.
 - **`event/body.html`** composes them: it runs the resolvers, then decides *when* each partial is shown (upcoming vs. past, cancelled, has poster, …).
 
@@ -137,7 +137,6 @@ extra_js:  [/spielwiese/beat-trainer/beat-trainer.js]
 The migration is done in steps. Open items:
 
 - [ ] **Sass**: turn `assets/css/main.css` into `main.scss` plus `_sass/{tokens,base,components,features}`. Output stays identical.
-- [ ] **One "next event"**: `events/index.html` and `event/next.html` each compute it. Extract the lookup into one include.
 - [ ] **Inline styles** in `index.html`, `ueber-uns.md`, `events/index.html`, `_layouts/person.html` move into CSS classes.
 - [ ] **`bare` layout and `spielwiese/`**: a blank-canvas layout and the first gadget, once there is one to build.
 - [ ] **Head extras**: favicon, Open Graph tags, sitemap.

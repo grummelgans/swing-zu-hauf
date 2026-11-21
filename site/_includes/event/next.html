@@ -1,16 +1,12 @@
-{%- comment -%} Findet das nächste Event (Datum heute oder später) und zeigt die Box für die Startseite. {%- endcomment -%}
-{% assign heute = site.time | date: '%Y-%m-%d' %}
-{% assign alle = site.events | sort: 'date' %}
-{% assign naechstes = false %}
-{% for e in alle %}
-  {% assign tag = e.date | date: '%Y-%m-%d' %}
-  {% if tag >= heute %}{% unless naechstes %}{% assign naechstes = e %}{% endunless %}{% endif %}
-{% endfor %}
+{%- comment -%}
+Box "Als Nächstes" für die Startseite.
+Braucht vorher: event/next-event.html (next_event).
+{%- endcomment -%}
 <div class="next">
-  {% if naechstes %}
-  {% include event/venue.html e=naechstes %}
-  {% assign status_info = site.data.texte.status[naechstes.status] %}
-  <p>Als Nächstes: <strong>{{ naechstes.title }}</strong>, {{ naechstes.date | date: '%d.%m.%Y' }}{% if venue_short %}, {{ venue_short }}{% endif %}{% if status_info %} ({{ status_info.badge | downcase }}){% endif %}</p>  
+  {% if next_event %}
+  {% include event/venue.html e=next_event %}
+  {% assign status_info = site.data.texte.status[next_event.status] %}
+  <p>Als Nächstes: <strong>{{ next_event.title }}</strong>, {{ next_event.date | date: '%d.%m.%Y' }}{% if venue_short %}, {{ venue_short }}{% endif %}{% if status_info %} ({{ status_info.badge | downcase }}){% endif %}</p>
   <a class="btn" href="{{ '/events/' | relative_url }}">Zum Event</a>
   {% else %}
   <p>Das nächste Datum steht noch nicht fest.</p>
