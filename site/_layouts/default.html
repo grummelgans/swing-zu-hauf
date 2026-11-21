@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include shell/head.html %}
+</head>
+<body>
+{% include shell/header.html %}
+<main>
+<section class="{{ page.section_class | default: 'page' }}">
+{{ content }}
+</section>
+</main>
+{% include shell/footer.html %}
+</body>
+</html>

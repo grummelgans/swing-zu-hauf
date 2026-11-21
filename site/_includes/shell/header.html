@@ -1,0 +1,11 @@
+<header>
+  <a class="logo" href="{{ '/' | relative_url }}"><span class="beat" aria-hidden="true"><i></i><i></i></span>{{ site.title }}</a>
+  <nav aria-label="Hauptmenü">
+    {% for item in site.data.navigation %}
+      {% assign aktiv = false %}
+      {% if page.url == item.url %}{% assign aktiv = true %}{% endif %}
+      {% if item.collection and page.collection == item.collection %}{% assign aktiv = true %}{% endif %}
+      <a href="{{ item.url | relative_url }}"{% if aktiv %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</header>

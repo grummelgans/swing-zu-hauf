@@ -1,4 +1,14 @@
 # Grundeinstellungen. Nach Änderungen an dieser Datei Jekyll neu starten.
+# Struktur und Konventionen: docs/architektur.md
+
+# Alles, was zur Webseite gehört, liegt in site/. Das Repository-Root enthält nur Werkzeug und Doku.
+source: site
+# Collections (_events, _personen) liegen gesammelt in site/content/, ebenso _data.
+collections_dir: content
+data_dir: content/_data
+# /ueber-uns.md -> /ueber-uns/ (die URL entspricht dem Pfad der Datei)
+permalink: pretty
+
 title: Swing zu Hauf
 description: Ein Bruder-Projekt von Jan und Lukas Hauf für Live-Swing-Musik und Social Dance.
 lang: de
@@ -32,4 +42,5 @@ defaults:
   - scope: { path: "", type: "personen" }
     values: { layout: person }
 
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+# CNAME (eigene Domain) soll mit ausgeliefert werden
+include: [CNAME]

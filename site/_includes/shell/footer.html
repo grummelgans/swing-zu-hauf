@@ -1,0 +1,7 @@
+<footer>
+  <span>Live gespielt, gemeinsam getanzt.</span>
+  <span><a href="{{ '/impressum/' | relative_url }}">Impressum</a><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></span>
+</footer>
+{%- comment -%} Zusätzliche Skripte einer Seite: extra_js: [/spielwiese/beat/beat.js] {%- endcomment -%}
+{% for js in page.extra_js %}<script src="{{ js | relative_url }}" defer></script>
+{% endfor %}

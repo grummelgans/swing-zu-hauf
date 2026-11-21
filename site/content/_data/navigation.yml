@@ -1,0 +1,14 @@
+# Hauptmenü. Reihenfolge = Reihenfolge im Menü.
+# url:        Ziel der Seite
+# collection: (optional) das Menü gilt auch als aktiv, wenn die Seite zu dieser Collection gehört
+- title: Start
+  url: /
+- title: Events
+  url: /events/
+  collection: events
+- title: Über uns
+  url: /ueber-uns/
+- title: Lindy Hop
+  url: /lindy-hop/
+- title: Kontakt
+  url: /kontakt/
