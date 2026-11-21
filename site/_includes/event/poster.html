@@ -1,0 +1,8 @@
+{%- comment -%}
+Plakat als Bild mit Link auf die große Version. Nur aufrufen, wenn ev_poster gesetzt ist.
+Liest: e, t, date_label, ev_poster.
+{%- endcomment -%}
+{% capture poster_alt_default %}Plakat: {{ e.title }}, {{ date_label }}{% endcapture %}
+<figure class="plakat">
+  <a href="{{ ev_poster | relative_url }}" target="_blank" rel="noopener" title="{{ t.labels.plakat_link }}"><img src="{{ ev_poster | relative_url }}" alt="{{ e.plakat_alt | default: poster_alt_default }}" loading="lazy"></a>
+</figure>

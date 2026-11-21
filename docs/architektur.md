@@ -46,7 +46,7 @@ site/
 ├─ _layouts/                     default, event, person, join   (flat, few)
 ├─ _includes/
 │   ├─ shell/                    head, header, footer: the frame of every page
-│   ├─ event/                    event domain: body, assets, venue, person, next, people-inline
+│   ├─ event/                    event domain: see "Includes: resolvers and partials" below
 │   └─ ui/                       generic building blocks: sentence (later: button, card, badge)
 ├─ assets/                       static files, copied as is
 │   ├─ css/  js/  fonts/
@@ -81,7 +81,17 @@ Convention replaces configuration: a template finds the media from the name alon
 - **German** for everything a visitor or editor sees: URLs, content folders (`_events`, `_personen`), file names of pages, front-matter keys, data keys.
 - **English** for code-level structure: layouts, includes, Sass, JS, CSS classes, variable names in new code.
 
-Existing Liquid variables in `event/body.html` and friends are still German (`ort_name`, `ev_plakat`, …). Rename them when that file is split up, not before.
+Liquid variables are English and prefixed by the thing they describe (`venue_*`, `org_*`, `person_*`, `ev_*`). Front-matter keys and `texte.yml` keys stay German because they are content. CSS classes in the event markup are still German (`besetzung`, `kommen`, …) and move with the Sass step.
+
+## Includes: resolvers and partials
+
+Jekyll includes share one variable scope, so the event includes are split by job:
+
+- **Resolvers** compute and export variables, they render nothing. They take the event as `e=e` and list what they set in their header comment: `assets` (`ev_poster`, `ev_photos`, `ev_preview`), `venue` (`venue_*`), `organizer` (`org_*`), `admission` (`status_info`, `join_url`, …), `lineup` (`dance_people`, `music_people`, …), `person` (`person_*`, for one cast entry).
+- **Partials** only render markup and list what they read in their header comment: `header`, `schedule`, `poster`, `join`, `thanks`, `cast`, `infos`, `calendar-link`, `gallery`.
+- **`event/body.html`** composes them: it runs the resolvers, then decides *when* each partial is shown (upcoming vs. past, cancelled, has poster, …).
+
+Rules: a partial never assigns a variable another file depends on, and a resolver never prints. A new section of the event page is a new partial plus one line in `body.html`.
 
 ## Build and deploy
 
@@ -127,7 +137,6 @@ extra_js:  [/spielwiese/beat-trainer/beat-trainer.js]
 The migration is done in steps. Open items:
 
 - [ ] **Sass**: turn `assets/css/main.css` into `main.scss` plus `_sass/{tokens,base,components,features}`. Output stays identical.
-- [ ] **Split `event/body.html`** (11 KB) into `event/{header,cast,tickets,gallery}.html` and rename its German variables.
 - [ ] **One "next event"**: `events/index.html` and `event/next.html` each compute it. Extract the lookup into one include.
 - [ ] **Inline styles** in `index.html`, `ueber-uns.md`, `events/index.html`, `_layouts/person.html` move into CSS classes.
 - [ ] **`bare` layout and `spielwiese/`**: a blank-canvas layout and the first gadget, once there is one to build.

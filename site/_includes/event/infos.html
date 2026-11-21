@@ -1,0 +1,21 @@
+{%- comment -%}
+Kurz und knapp: Veranstalter, Ort, Einlass, Tickets, Preis und Kalenderlink.
+Nur für kommende Abende, die nicht abgesagt sind.
+Liest: e, t, org_name, org_link, venue_name, venue_address, venue_maps, status_info,
+      admission_sentence, has_presale_link, ticket_vendor.
+{%- endcomment -%}
+<section class="infos">
+  <h3>{{ t.labels.infos_titel }}</h3>
+  <dl class="infos-liste">
+    {% if org_name %}<dt>{{ t.labels.veranstalter }}</dt><dd>{% if org_link %}<a href="{{ org_link }}" target="_blank" rel="noopener">{{ org_name }}</a>{% else %}{{ org_name }}{% endif %}</dd>{% endif %}
+    {% if venue_name %}<dt>{{ t.labels.ort }}</dt><dd>{{ venue_name }}{% if venue_address %}, {{ venue_address }}{% endif %} · <a href="{{ venue_maps }}" target="_blank" rel="noopener">{{ t.labels.karte }}</a></dd>{% endif %}
+    {% if e.einlass %}<dt>{{ t.labels.einlass }}</dt><dd>{{ e.einlass }} {{ t.labels.uhr }}</dd>{% endif %}
+    <dt>{{ t.labels.tickets }}</dt>
+    <dd>{% if status_info %}{{ status_info.badge }}{% else %}{% include ui/sentence.html s=admission_sentence betreff="Mailingliste" %}{% if e.eintritt_hinweis %} {{ e.eintritt_hinweis }}{% endif %}{% if has_presale_link %} <a href="{{ e.tickets }}" target="_blank" rel="noopener">{{ t.labels.ticket_link }}{% if ticket_vendor %} {{ t.button_bei }} {{ ticket_vendor }}{% endif %}</a>{% endif %}{% endif %}</dd>
+    {% if e.preis %}<dt>{{ t.labels.preis }}</dt><dd>{{ e.preis }}</dd>{% endif %}
+  </dl>
+
+  {% include event/calendar-link.html %}
+
+  {% if e.foto_vorab %}<p class="klein">{% include ui/sentence.html s=t.foto_vorab %}</p>{% endif %}
+</section>

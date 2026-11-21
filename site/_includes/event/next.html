@@ -10,7 +10,7 @@
   {% if naechstes %}
   {% include event/venue.html e=naechstes %}
   {% assign status_info = site.data.texte.status[naechstes.status] %}
-  <p>Als Nächstes: <strong>{{ naechstes.title }}</strong>, {{ naechstes.date | date: '%d.%m.%Y' }}{% if ort_kurz %}, {{ ort_kurz }}{% endif %}{% if status_info %} ({{ status_info.badge | downcase }}){% endif %}</p>  
+  <p>Als Nächstes: <strong>{{ naechstes.title }}</strong>, {{ naechstes.date | date: '%d.%m.%Y' }}{% if venue_short %}, {{ venue_short }}{% endif %}{% if status_info %} ({{ status_info.badge | downcase }}){% endif %}</p>  
   <a class="btn" href="{{ '/events/' | relative_url }}">Zum Event</a>
   {% else %}
   <p>Das nächste Datum steht noch nicht fest.</p>

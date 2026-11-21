@@ -1,0 +1,13 @@
+{%- comment -%}
+Kalendereintrag als .ics-Datenlink (Zeiten ohne Zeitzone = lokale Zeit der Gäste).
+Liest: e, t, venue_query.
+{%- endcomment -%}
+{% assign ics_day = e.date | date: '%Y%m%d' %}
+{% assign ics_start = e.beginn_kurs | default: e.beginn_konzert %}
+{% assign ics_end = e.ende | default: t.ics_ende %}
+{% capture ics_times %}{% if ics_start %}DTSTART:{{ ics_day }}T{{ ics_start | remove: ':' }}00%0D%0ADTEND:{{ ics_day }}T{{ ics_end | remove: ':' }}00%0D%0A{% else %}DTSTART;VALUE=DATE:{{ ics_day }}%0D%0A{% endif %}{% endcapture %}
+{% capture ics_text %}
+BEGIN:VCALENDAR%0D%0AVERSION:2.0%0D%0APRODID:-//swing-zu-hauf//DE%0D%0ABEGIN:VEVENT%0D%0AUID:{{ ics_day }}%40swing-zu-hauf%0D%0ADTSTAMP:{{ ics_day }}T000000Z%0D%0A{{ ics_times }}SUMMARY:{{ e.title | replace: ',', '\,' | url_encode | replace: '+', '%20' }}%0D%0A{% if venue_query %}LOCATION:{{ venue_query | replace: ',', '\,' | url_encode | replace: '+', '%20' }}%0D%0A{% endif %}URL:{{ e.url | absolute_url | url_encode }}%0D%0AEND:VEVENT%0D%0AEND:VCALENDAR
+{% endcapture %}
+{% assign ics_text = ics_text | strip_newlines | strip %}
+<p><a href="data:text/calendar;charset=utf-8,{{ ics_text }}" download="swing-zu-hauf-{{ ics_day }}.ics">{{ t.ics_link }}</a></p>

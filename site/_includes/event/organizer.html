@@ -1,0 +1,11 @@
+{%- comment -%}
+Resolver: der Veranstalter eines Events (Stammdaten oder freier Text).
+Parameter: e.
+Setzt: org_name, org_link, org_thanks (false, wenn der Veranstalter keinen Dank bekommen soll).
+{%- endcomment -%}
+{%- assign org_name = include.e.veranstalter -%}
+{%- assign org_link = include.e.veranstalter_link -%}
+{%- assign org_doc = site.data.veranstalter[include.e.veranstalter] -%}
+{%- if org_doc -%}{%- assign org_name = org_doc.name -%}{%- assign org_link = org_doc.link -%}{%- endif -%}
+{%- assign org_thanks = true -%}
+{%- if include.e.dank == false or org_doc.dank == false -%}{%- assign org_thanks = false -%}{%- endif -%}

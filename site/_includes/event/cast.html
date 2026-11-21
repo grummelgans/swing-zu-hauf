@@ -1,0 +1,21 @@
+{%- comment -%}
+Besetzung als Porträtkarten. Nur aufrufen, wenn show_cast true ist.
+Liest: e, t, music_people.
+{%- endcomment -%}
+<section class="besetzung" id="besetzung">
+  <h3>{{ t.labels.besetzung_titel }}</h3>
+  {% if e.band %}<p class="klein">{{ t.labels.band }} {% if e.band_link %}<a href="{{ e.band_link }}" target="_blank" rel="noopener">{{ e.band }}</a>{% else %}{{ e.band }}{% endif %}</p>{% endif %}
+  <div class="portraits">
+    {% for m in music_people %}
+      {% include event/person.html m=m %}
+      <figure class="person-karte">
+        {% if person_photo %}<img src="{{ person_photo | relative_url }}" alt="{{ person_name }}" loading="lazy">{% endif %}
+        <figcaption>
+          <strong>{% if person_url %}<a href="{{ person_url | relative_url }}">{{ person_name }}</a>{% elsif person_link %}<a href="{{ person_link }}" target="_blank" rel="noopener">{{ person_name }}</a>{% else %}{{ person_name }}{% endif %}</strong>
+          {% if m.instrument %}<span>{{ m.instrument }}</span>{% endif %}
+          {% if person_photo and person_credit %}<small>{{ t.foto_credit }} {{ person_credit }}</small>{% endif %}
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>

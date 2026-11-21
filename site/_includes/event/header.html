@@ -1,0 +1,6 @@
+{%- comment -%}
+Überschrift des Abends mit Status-Badge, darunter Datum, Ort und Untertitel.
+Liest: e, t, date_label, status_info, venue_short.
+{%- endcomment -%}
+<h2>{{ e.title }}{% if status_info %}<span class="badge badge-{{ e.status }}">{{ status_info.badge }}</span>{% endif %}</h2>
+<p class="lead">{{ date_label }}{% if venue_short %}, {{ venue_short }}{% endif %}. {{ e.untertitel | default: t.untertitel }}</p>

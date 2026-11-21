@@ -1,0 +1,41 @@
+{%- comment -%}
+Resolver: Wer ist dabei? Tanzlehrer*innen und Besetzung, jeweils mit dem Standard-Mitglied
+(Lukas bzw. Jan, siehe texte.yml), außer es ist im Event abgeschaltet
+(tanzkurs: false / lukas: false / musik: ohne / jan: false).
+Parameter: e.
+Setzt: dance_people, music_people, music_sentence, show_cast.
+{%- endcomment -%}
+{%- assign t = site.data.texte -%}
+
+{%- comment -%} Tanzlehrer*innen: Gäste aus dem Event, dazu automatisch Lukas {%- endcomment -%}
+{%- assign dance_people = "" | split: "," -%}
+{%- if include.e.tanzlehrer -%}{%- assign dance_people = dance_people | concat: include.e.tanzlehrer -%}{%- endif -%}
+{%- if include.e.tanzkurs != false and include.e.lukas != false -%}
+  {%- assign already = false -%}
+  {%- for m in dance_people -%}{%- if m.person == t.standard_tanzlehrer.person -%}{%- assign already = true -%}{%- endif -%}{%- endfor -%}
+  {%- unless already -%}{%- assign dance_people = dance_people | push: t.standard_tanzlehrer -%}{%- endunless -%}
+{%- endif -%}
+
+{%- comment -%} Besetzung: Liste aus dem Event, dazu automatisch Jan {%- endcomment -%}
+{%- assign music_people = "" | split: "," -%}
+{%- assign music_sentence = nil -%}
+{%- if include.e.musik != 'ohne' -%}
+  {%- if include.e.besetzung -%}{%- assign music_people = music_people | concat: include.e.besetzung -%}{%- endif -%}
+  {%- if include.e.jan != false -%}
+    {%- assign already = false -%}
+    {%- for m in music_people -%}{%- if m.person == t.standard_musiker.person -%}{%- assign already = true -%}{%- endif -%}{%- endfor -%}
+    {%- unless already -%}{%- assign music_people = music_people | push: t.standard_musiker -%}{%- endunless -%}
+  {%- endif -%}
+
+  {%- comment -%} Satz für die Live-Musik-Karte (eigener Satz per musik_text möglich) {%- endcomment -%}
+  {%- assign music_sentence = include.e.musik_text | default: '' -%}
+  {%- if music_sentence == '' -%}
+    {%- if include.e.besetzung.size > 0 -%}
+      {%- if include.e.jan == false -%}{%- assign music_sentence = t.musik_satz_ohne_jan -%}{%- else -%}{%- assign music_sentence = t.musik_satz -%}{%- endif -%}
+    {%- elsif include.e.jan != false -%}
+      {%- assign music_sentence = t.musik_satz_nur_jan -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign show_cast = false -%}
+{%- if include.e.musik != 'ohne' and include.e.besetzung.size > 0 -%}{%- assign show_cast = true -%}{%- endif -%}

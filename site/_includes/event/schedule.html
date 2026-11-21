@@ -1,0 +1,26 @@
+{%- comment -%}
+Der Ablauf des Abends als Karten: Tanzkurs, Musik, Extras, Schluss.
+Liest: e, t, dance_people, music_sentence.
+{%- endcomment -%}
+<div class="evening">
+  {% if e.tanzkurs != false %}
+  <article><h3>{{ e.beginn_kurs | default: t.labels.zu_beginn }}</h3><div><h3>{{ t.labels.tanzkurs }}</h3>
+    <p>{% if dance_people.size > 0 %}Mit {% include event/people-inline.html liste=dance_people %}. {% endif %}{{ e.tanz_text | default: t.tanz_text }}</p></div></article>
+  {% endif %}
+
+  {% if e.tanzkurs == false %}{% assign music_time_default = t.labels.zu_beginn %}{% else %}{% assign music_time_default = t.labels.danach %}{% endif %}
+  {% if e.musik == 'ohne' %}
+  <article><h3>{{ e.beginn_konzert | default: music_time_default }}</h3><div><h3>{{ t.labels.musik_ohne }}</h3>
+    <p>{{ e.musik_text | default: t.musik_ohne_text }}</p>
+    <p>{{ e.musik_hinweis | default: t.musik_ohne_hinweis }}</p></div></article>
+  {% else %}
+  <article><h3>{{ e.beginn_konzert | default: music_time_default }}</h3><div><h3>{{ t.labels.live_musik }}</h3>
+    {% if music_sentence != '' %}<p>{% include ui/sentence.html s=music_sentence ziel="#besetzung" %}</p>{% endif %}</div></article>
+  {% endif %}
+
+  {% for x in e.extras %}
+  <article><h3>{{ x.zeit | default: t.labels.extra_zeit }}</h3><div><h3>{{ x.titel | default: t.labels.extra_titel }}</h3>{{ x.text | markdownify }}</div></article>
+  {% endfor %}
+
+  <article><h3>{{ t.labels.schluss_zeit }}</h3><div><h3>{{ t.labels.schluss_titel }}</h3><p>{% if e.musik == 'ohne' %}{{ t.schluss_text_ohne }}{% else %}{{ t.schluss_text }}{% endif %}</p></div></article>
+</div>

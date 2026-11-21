@@ -1,0 +1,20 @@
+{%- comment -%}
+Resolver: Eintritt, Status und Ziel des "Da komme doch direkt!"-Buttons.
+Parameter: e. Braucht vorher: event/organizer.html (org_name).
+Setzt: status_info, admission, admission_sentence, ticket_vendor, has_presale_link, join_url.
+{%- endcomment -%}
+{%- assign t = site.data.texte -%}
+{%- assign status_info = t.status[include.e.status] -%}
+{%- assign admission = include.e.eintritt -%}
+{%- if admission == blank -%}{%- if include.e.tickets -%}{%- assign admission = 'vorverkauf' -%}{%- else -%}{%- assign admission = 'offen' -%}{%- endif -%}{%- endif -%}
+{%- assign admission_sentence = t.eintritt[admission] -%}
+{%- assign ticket_vendor = include.e.tickets_anbieter | default: org_name -%}
+{%- assign has_presale_link = false -%}
+{%- if include.e.tickets and admission != 'frei' and admission != 'abendkasse' -%}{%- assign has_presale_link = true -%}{%- endif -%}
+{%- if has_presale_link -%}
+  {%- assign ticket_param = include.e.tickets | url_encode -%}
+  {%- assign join_url = '/dabei/vorverkauf/' | relative_url | append: '?ticket=' | append: ticket_param -%}
+{%- else -%}
+  {%- if admission == 'frei' or admission == 'abendkasse' -%}{%- assign join_case = admission -%}{%- else -%}{%- assign join_case = 'offen' -%}{%- endif -%}
+  {%- assign join_url = '/dabei/' | append: join_case | append: '/' | relative_url -%}
+{%- endif -%}

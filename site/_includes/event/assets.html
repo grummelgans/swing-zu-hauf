@@ -3,26 +3,26 @@ Sucht Plakat und Fotos eines Events anhand des Dateinamens (ohne .md).
   Plakat: assets/img/events/<dateiname>/plakat.jpg (oder .png/.webp)
   Fotos:  assets/img/events/<dateiname>/fotos/*
   Beispiel: _events/2025-01-18-klosterkirche.md -> assets/img/events/2025-01-18-klosterkirche/
-Parameter: e. Setzt: ev_plakat, ev_fotos (Liste von Pfaden), ev_vorschau.
+Parameter: e. Setzt: ev_poster, ev_photos (Liste von Pfaden), ev_preview.
 {%- endcomment -%}
 {%- comment -%} Der letzte Teil der Event-URL ist der Dateiname, kleingeschrieben. {%- endcomment -%}
 {%- assign ev_slug = include.e.url | split: '/' | last -%}
-{%- assign ev_ordner = 'assets/img/events/' | append: ev_slug | append: '/' -%}
-{%- assign ev_plakat = nil -%}
-{%- assign ev_fotos = "" | split: "," -%}
+{%- assign ev_folder = 'assets/img/events/' | append: ev_slug | append: '/' -%}
+{%- assign ev_poster = nil -%}
+{%- assign ev_photos = "" | split: "," -%}
 {%- for f in site.static_files -%}
-  {%- if f.path contains ev_ordner -%}
+  {%- if f.path contains ev_folder -%}
     {%- assign ev_ext = f.extname | downcase -%}
     {%- if ev_ext == '.jpg' or ev_ext == '.jpeg' or ev_ext == '.png' or ev_ext == '.webp' -%}
-      {%- assign ev_pfad = f.path | prepend: '/' | replace: '//', '/' -%}
-      {%- assign ev_basis = f.name | downcase | split: '.' | first -%}
-      {%- if ev_basis == 'plakat' -%}
-        {%- assign ev_plakat = ev_pfad -%}
+      {%- assign ev_path = f.path | prepend: '/' | replace: '//', '/' -%}
+      {%- assign ev_base = f.name | downcase | split: '.' | first -%}
+      {%- if ev_base == 'plakat' -%}
+        {%- assign ev_poster = ev_path -%}
       {%- elsif f.path contains '/fotos/' -%}
-        {%- assign ev_fotos = ev_fotos | push: ev_pfad -%}
+        {%- assign ev_photos = ev_photos | push: ev_path -%}
       {%- endif -%}
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign ev_fotos = ev_fotos | sort -%}
-{%- assign ev_vorschau = ev_fotos.first | default: ev_plakat -%}
+{%- assign ev_photos = ev_photos | sort -%}
+{%- assign ev_preview = ev_photos.first | default: ev_poster -%}

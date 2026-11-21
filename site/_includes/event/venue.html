@@ -1,22 +1,22 @@
 {%- comment -%}
 Löst den Ort eines Events auf (Stammdaten oder freier Text).
-Parameter: e. Setzt: ort_name (genau), ort_kurz (kurz und knapp), ort_adresse, ort_maps, ort_suche.
+Parameter: e. Setzt: venue_name (genau), venue_short (kurz und knapp), venue_address, venue_maps, venue_query.
 {%- endcomment -%}
-{%- assign ort_name = include.e.ort -%}
-{%- assign ort_kurz = include.e.ort -%}
-{%- assign ort_adresse = nil -%}
-{%- assign ort_maps = nil -%}
-{%- assign ort_suche = nil -%}
-{%- assign ort_doc = site.data.orte[include.e.ort] -%}
-{%- if ort_doc -%}
-  {%- assign ort_name = ort_doc.name -%}
-  {%- assign ort_kurz = ort_doc.kurz | default: ort_doc.name -%}
-  {%- assign ort_adresse = ort_doc.adresse -%}
-  {%- assign ort_maps = ort_doc.maps -%}
+{%- assign venue_name = include.e.ort -%}
+{%- assign venue_short = include.e.ort -%}
+{%- assign venue_address = nil -%}
+{%- assign venue_maps = nil -%}
+{%- assign venue_query = nil -%}
+{%- assign venue_doc = site.data.orte[include.e.ort] -%}
+{%- if venue_doc -%}
+  {%- assign venue_name = venue_doc.name -%}
+  {%- assign venue_short = venue_doc.kurz | default: venue_doc.name -%}
+  {%- assign venue_address = venue_doc.adresse -%}
+  {%- assign venue_maps = venue_doc.maps -%}
 {%- endif -%}
-{%- if ort_name -%}
-  {%- capture ort_suche -%}{{ ort_name }}{% if ort_adresse %}, {{ ort_adresse }}{% endif %}{%- endcapture -%}
-  {%- if ort_maps == blank -%}
-    {%- assign ort_maps = ort_suche | url_encode | prepend: 'https://www.google.com/maps/search/?api=1&amp;query=' -%}
+{%- if venue_name -%}
+  {%- capture venue_query -%}{{ venue_name }}{% if venue_address %}, {{ venue_address }}{% endif %}{%- endcapture -%}
+  {%- if venue_maps == blank -%}
+    {%- assign venue_maps = venue_query | url_encode | prepend: 'https://www.google.com/maps/search/?api=1&amp;query=' -%}
   {%- endif -%}
 {%- endif -%}

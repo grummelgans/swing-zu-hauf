@@ -1,0 +1,11 @@
+{%- comment -%}
+Dank an den Veranstalter. Gibt nichts aus, wenn es keinen Veranstalter gibt oder org_thanks false ist.
+Liest: e, t, org_name, org_link, org_thanks.
+{%- endcomment -%}
+{% if org_name and org_thanks %}
+  {% assign thanks_target = e.veranstalter_seite | default: org_link %}
+  {% if thanks_target %}{% assign thanks_sentence = t.dank %}{% else %}{% assign thanks_sentence = t.dank_ohne_link %}{% endif %}
+  {% capture thanks_name %}<strong>{{ org_name }}</strong>{% endcapture %}
+  {% assign thanks_sentence = thanks_sentence | replace: '{veranstalter}', thanks_name %}
+  <p class="dank">{% include ui/sentence.html s=thanks_sentence ziel=thanks_target %}</p>
+{% endif %}

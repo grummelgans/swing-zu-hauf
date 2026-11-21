@@ -28,11 +28,11 @@ title: Events
     {% include event/venue.html e=e %}
     <li>
       <a href="{{ e.url | relative_url }}">
-        {% if ev_vorschau %}<img src="{{ ev_vorschau | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if ev_preview %}<img src="{{ ev_preview | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="archive-text">
           <strong>{{ e.title }}</strong>
-          <span>{{ e.date | date: '%d.%m.%Y' }}{% if ort_kurz %}, {{ ort_kurz }}{% endif %}</span>
-          {% if ev_fotos.size > 0 %}<span>{{ ev_fotos.size }} {% if ev_fotos.size == 1 %}Foto{% else %}Fotos{% endif %}</span>{% endif %}
+          <span>{{ e.date | date: '%d.%m.%Y' }}{% if venue_short %}, {{ venue_short }}{% endif %}</span>
+          {% if ev_photos.size > 0 %}<span>{{ ev_photos.size }} {% if ev_photos.size == 1 %}Foto{% else %}Fotos{% endif %}</span>{% endif %}
         </span>
       </a>
     </li>

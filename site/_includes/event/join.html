@@ -1,0 +1,13 @@
+{%- comment -%}
+Button zum Dabeisein (oder Hinweistext bei Status) und die Nebenwirkungen.
+Nur für kommende Abende.
+Liest: e, t, status_info, join_url.
+{%- endcomment -%}
+<div class="kommen">
+  {% if status_info %}
+    <p>{% include ui/sentence.html s=status_info.text betreff="Mailingliste" %}</p>
+  {% else %}
+    <a class="btn" href="{{ join_url }}">{{ t.button_kommen }}</a>
+  {% endif %}
+  {% if e.status != 'abgesagt' %}<p class="warn">{{ t.nebenwirkungen }}</p>{% endif %}
+</div>
