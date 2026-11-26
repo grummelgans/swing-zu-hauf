@@ -140,6 +140,35 @@
   opacity: 1;
 }
 
+// Shapes: the reaction must follow each card's rounded corners, never show a square edge.
+.fx .gallery figure {
+  border-radius: $radius-card;
+}
+
+// Person card: the visible card is the square photo, so shine and shadow sit on the photo only.
+.fx .person-karte[data-tilt]::after {
+  inset: 0 0 auto 0;
+  aspect-ratio: 1/1;
+  border-radius: $radius-card;
+}
+
+.fx .person-karte[data-tilt]:hover {
+  box-shadow: none;
+}
+
+.fx .person-karte:hover img {
+  box-shadow: 0 .8rem 1.6rem -1rem #00000066;
+}
+
+// Archive cards use the same reaction instead of a highlighted border.
+.fx .archive-grid img {
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.fx .archive-grid a:hover img {
+  transform: scale(1.015);
+}
+
 // Images zoom slowly inside their frame
 .fx .gallery img,
 .fx .person-karte img {

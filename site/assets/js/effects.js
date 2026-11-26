@@ -53,9 +53,10 @@
   if (!matchMedia('(hover: hover)').matches) return;
 
   // --- 3D tilt with moving shine ---
-  $$('.next, .person-karte, .gallery figure, .why > div').forEach((el) => {
+  // Only things that are clickable or photos; person cards only when they link somewhere.
+  $$('.next, .person-karte:has(a), .gallery figure, .archive-grid a').forEach((el) => {
     el.dataset.tilt = '';
-    const max = el.matches('.why > div') ? 1.5 : 2.5;
+    const max = 2.5;
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;

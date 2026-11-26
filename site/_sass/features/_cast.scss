@@ -20,6 +20,14 @@
 
 .person-karte {
   margin: 0;
+  position: relative;
+}
+
+// The whole card is clickable: the name link stretches over it.
+.person-karte a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .person-karte img {
