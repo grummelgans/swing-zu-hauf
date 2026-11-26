@@ -33,34 +33,21 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach((el) => io.observe(el));
 
-  // --- Scroll progress, hero parallax, header hide/show ---
+  // --- Scroll progress and hero parallax ---
   const bar = Object.assign(document.createElement('div'), { className: 'fx-progress' });
   document.body.prepend(bar);
-  const header = document.querySelector('header');
-  let lastY = scrollY, ticking = false;
+  let ticking = false;
   const onScroll = () => {
     ticking = false;
     const y = scrollY;
     const max = root.scrollHeight - innerHeight;
     bar.style.setProperty('--progress', max > 0 ? y / max : 0);
     root.style.setProperty('--scroll', y);
-    if (header) header.classList.toggle('is-hidden', y > lastY && y > 120);
-    lastY = y;
   };
   addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
-
-  // --- Hero spotlight follows the mouse ---
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      hero.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  }
 
   // Hover effects only for real mouse pointers.
   if (!matchMedia('(hover: hover)').matches) return;
@@ -68,7 +55,7 @@
   // --- 3D tilt with moving shine ---
   $$('.next, .person-karte, .gallery figure, .why > div').forEach((el) => {
     el.dataset.tilt = '';
-    const max = el.matches('.why > div') ? 4 : 8;
+    const max = el.matches('.why > div') ? 1.5 : 2.5;
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;

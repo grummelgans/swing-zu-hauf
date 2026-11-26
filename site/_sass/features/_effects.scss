@@ -15,18 +15,13 @@
   pointer-events: none;
 }
 
-// --- Header: slides away when scrolling down, back when scrolling up ---
+// --- Header: sticky with blurred background ---
 .fx header {
   position: sticky;
   top: 0;
   z-index: 40;
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(10px);
-  transition: transform .35s ease;
-}
-
-.fx header.is-hidden {
-  transform: translateY(-100%);
 }
 
 // --- Navigation: underline grows from the left ---
@@ -41,27 +36,9 @@
   background-size: 100% 2px;
 }
 
-// --- Hero: staggered entrance, parallax, mouse spotlight ---
-.fx .hero {
-  position: relative;
-  isolation: isolate;
-}
-
-.fx .hero::before {
-  content: "";
-  position: absolute;
-  inset: -20% -10%;
-  z-index: -1;
-  background: radial-gradient(
-    28rem circle at var(--mx, 30%) var(--my, 30%),
-    color-mix(in srgb, var(--brass) 28%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
+// --- Hero: staggered entrance and scroll parallax ---
 .fx .hero h1 {
-  transform: translateY(calc(var(--scroll, 0) * -.12px));
+  transform: translateY(calc(var(--scroll, 0) * -.3px));
 }
 
 .fx .hero h1 span {
@@ -71,7 +48,7 @@
 
 .fx .hero h1 span+span {
   animation-delay: .18s;
-  translate: calc(var(--scroll, 0) * .06px) 0;
+  translate: calc(var(--scroll, 0) * .22px) 0;
 }
 
 .fx .hero .slogan,
@@ -148,14 +125,14 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(14rem circle at var(--gx, 50%) var(--gy, 50%), #ffffff2e, transparent 65%);
+  background: radial-gradient(14rem circle at var(--gx, 50%) var(--gy, 50%), #ffffff14, transparent 65%);
   opacity: 0;
   transition: opacity .3s;
   pointer-events: none;
 }
 
 .fx [data-tilt]:hover {
-  box-shadow: 0 1.2rem 2.4rem -1rem #00000066;
+  box-shadow: 0 .8rem 1.6rem -1rem #00000044;
 }
 
 .fx [data-tilt]:hover::after {
@@ -170,8 +147,7 @@
 
 .fx .gallery figure:hover img,
 .fx .person-karte:hover img {
-  transform: scale(1.04);
-  filter: saturate(1.15);
+  transform: scale(1.015);
 }
 
 // --- Buttons: magnetic pull and light sweep ---
