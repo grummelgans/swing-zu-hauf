@@ -1,0 +1,222 @@
+// Fancy effects: scroll reveal, hover motion, hero spotlight, progress bar.
+// Everything is gated behind html.fx, which effects.js only sets when the
+// visitor has not asked for reduced motion. Without JS the page is unchanged.
+// To remove: delete this file, its @import, assets/js/effects.js and its <script> in footer.html.
+
+// --- Scroll progress bar (top edge) ---
+.fx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 50;
+  background: linear-gradient(90deg, var(--brass), var(--red));
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+// --- Header: slides away when scrolling down, back when scrolling up ---
+.fx header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  transition: transform .35s ease;
+}
+
+.fx header.is-hidden {
+  transform: translateY(-100%);
+}
+
+// --- Navigation: underline grows from the left ---
+.fx nav a {
+  border-bottom: 0;
+  background: linear-gradient(var(--red), var(--red)) left bottom / 0 2px no-repeat;
+  transition: background-size .3s ease, color .2s;
+}
+
+.fx nav a:hover,
+.fx nav a[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+// --- Hero: staggered entrance, parallax, mouse spotlight ---
+.fx .hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.fx .hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  background: radial-gradient(
+    28rem circle at var(--mx, 30%) var(--my, 30%),
+    color-mix(in srgb, var(--brass) 28%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.fx .hero h1 {
+  transform: translateY(calc(var(--scroll, 0) * -.12px));
+}
+
+.fx .hero h1 span {
+  opacity: 0;
+  animation: fx-rise .9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.fx .hero h1 span+span {
+  animation-delay: .18s;
+  translate: calc(var(--scroll, 0) * .06px) 0;
+}
+
+.fx .hero .slogan,
+.fx .hero .sub {
+  opacity: 0;
+  animation: fx-rise .9s cubic-bezier(.2,.8,.2,1) .45s forwards;
+}
+
+.fx .hero .sub {
+  animation-delay: .65s;
+}
+
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+// --- Scroll reveal: elements fade in and rise as they enter the viewport ---
+.fx [data-reveal] {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--delay, 0s);
+}
+
+.fx [data-reveal="zoom"] {
+  transform: scale(.92);
+}
+
+.fx [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+// "Warum wir das tun": the top line draws itself once visible
+.fx .why div[data-reveal] {
+  border-top-color: transparent;
+  background: linear-gradient(var(--brass), var(--brass)) left top / 0 3px no-repeat;
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1), background-size 1s ease;
+  transition-delay: var(--delay, 0s), var(--delay, 0s), calc(var(--delay, 0s) + .3s);
+}
+
+.fx .why div:nth-child(2)[data-reveal] {
+  background-image: linear-gradient(var(--red), var(--red));
+}
+
+.fx .why div[data-reveal].is-visible {
+  background-size: 100% 3px;
+}
+
+// --- Hover: 3D tilt with moving shine on cards and photos ---
+.fx [data-tilt] {
+  transition: transform .25s ease-out, opacity .8s ease, box-shadow .3s;
+  position: relative;
+}
+
+// Tilt applies once an element is revealed (or if it has no reveal at all);
+// until then the reveal rule owns the transform.
+.fx [data-tilt].is-visible,
+.fx [data-tilt]:not([data-reveal]) {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.fx [data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(14rem circle at var(--gx, 50%) var(--gy, 50%), #ffffff2e, transparent 65%);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+.fx [data-tilt]:hover {
+  box-shadow: 0 1.2rem 2.4rem -1rem #00000066;
+}
+
+.fx [data-tilt]:hover::after {
+  opacity: 1;
+}
+
+// Images zoom slowly inside their frame
+.fx .gallery img,
+.fx .person-karte img {
+  transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s;
+}
+
+.fx .gallery figure:hover img,
+.fx .person-karte:hover img {
+  transform: scale(1.04);
+  filter: saturate(1.15);
+}
+
+// --- Buttons: magnetic pull and light sweep ---
+.fx .btn {
+  position: relative;
+  overflow: hidden;
+  transform: translate(var(--bx, 0), var(--by, 0));
+  transition: transform .2s ease-out, filter .2s, box-shadow .3s;
+}
+
+.fx .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #ffffff55 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.fx .btn:hover {
+  box-shadow: 0 .6rem 1.4rem -.4rem color-mix(in srgb, var(--red) 70%, transparent);
+}
+
+.fx .btn:hover::after {
+  transform: translateX(120%);
+  transition: transform .7s ease;
+}
+
+// --- Logo: dots speed up on hover ---
+.fx .logo:hover .beat i {
+  animation-duration: .5s;
+}
+
+// --- h2: red underline sweeps in when revealed ---
+.fx h2[data-reveal]::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 4rem;
+  margin-top: .5rem;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .8s cubic-bezier(.2,.8,.2,1) .35s;
+}
+
+.fx h2[data-reveal].is-visible::after {
+  transform: scaleX(1);
+}

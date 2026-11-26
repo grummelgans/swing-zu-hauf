@@ -5,3 +5,4 @@
 {%- comment -%} Zusätzliche Skripte einer Seite: extra_js: [/spielwiese/beat/beat.js] {%- endcomment -%}
 {% for js in page.extra_js %}<script src="{{ js | relative_url }}" defer></script>
 {% endfor %}
+<script src="{{ '/assets/js/effects.js' | relative_url }}" defer></script>
