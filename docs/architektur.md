@@ -109,7 +109,7 @@ Locally: `bundle exec jekyll serve` from the repository root (the source folder 
 
 | Folder | Contains | May use |
 |---|---|---|
-| `tokens/` | colours (CSS custom properties, light and dark), shape (`$radius-*`), breakpoints (`$bp-*`) | nothing |
+| `tokens/` | colours (CSS custom properties, dark only), shape (`$radius-*`), breakpoints (`$bp-*`) | nothing |
 | `base/` | element defaults, no classes | tokens |
 | `layout/` | header, main container, footer | tokens, base |
 | `components/` | button, badge, text helpers, next-event box | tokens, base |

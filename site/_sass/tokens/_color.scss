@@ -1,25 +1,13 @@
 // Colour tokens. The only place where a colour gets a value.
+// The site is dark only, regardless of the visitor's system setting.
 
 :root {
-  --bg: #f2e9ee;
-  --ink: #2a1630;
-  --soft: #6a5470;
-  --brass: #9a6a10;
-  --red: #c0392f;
-  --card: #fff8;
-  --line: #2a163026;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d1026;
-    --ink: #f3e6d3;
-    --soft: #b9a3bd;
-    --brass: #e5ac3d;
-    --red: #ee5a4c;
-    --card: #ffffff0d;
-    --line: #f3e6d322;
-    color-scheme: dark;
-  }
+  --bg: #1d1026;
+  --ink: #f3e6d3;
+  --soft: #b9a3bd;
+  --brass: #e5ac3d;
+  --red: #ee5a4c;
+  --card: #ffffff0d;
+  --line: #f3e6d322;
+  color-scheme: dark;
 }
