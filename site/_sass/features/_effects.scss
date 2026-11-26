@@ -7,9 +7,10 @@
 .fx-progress {
   position: fixed;
   inset: 0 0 auto 0;
-  height: 3px;
+  height: 2px;
   z-index: 50;
-  background: linear-gradient(90deg, var(--brass), var(--red));
+  background: var(--brass);
+  opacity: .45;
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
   pointer-events: none;
@@ -162,12 +163,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 35%, #ffffff55 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, #ffffff2e 50%, transparent 65%);
   transform: translateX(-120%);
 }
 
 .fx .btn:hover {
-  box-shadow: 0 .6rem 1.4rem -.4rem color-mix(in srgb, var(--red) 70%, transparent);
+  box-shadow: 0 .4rem .9rem -.5rem color-mix(in srgb, var(--red) 55%, transparent);
 }
 
 .fx .btn:hover::after {

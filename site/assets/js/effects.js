@@ -75,8 +75,8 @@
   $$('.btn').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
-      el.style.setProperty('--bx', `${(e.clientX - r.left - r.width / 2) * 0.25}px`);
-      el.style.setProperty('--by', `${(e.clientY - r.top - r.height / 2) * 0.35}px`);
+      el.style.setProperty('--bx', `${(e.clientX - r.left - r.width / 2) * 0.07}px`);
+      el.style.setProperty('--by', `${(e.clientY - r.top - r.height / 2) * 0.1}px`);
     });
     el.addEventListener('pointerleave', () => {
       el.style.setProperty('--bx', '0px');
